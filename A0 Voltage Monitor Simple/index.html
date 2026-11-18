@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A0 Voltage Plot</title>
+  <title>Voltage, Current &amp; Power Monitor</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -12,22 +12,39 @@
     <header>
       <div>
         <p class="eyebrow">ARDUINO UNO · A0</p>
-        <h1>A0 Voltage</h1>
+        <h1>Voltage, Current &amp; Power</h1>
       </div>
       <button id="connect" type="button">Connect Arduino</button>
     </header>
 
-    <section class="reading" aria-live="polite">
-      <span id="voltage">--.---</span><span class="unit">V</span>
-      <span id="status">Disconnected</span>
+    <p class="assumption">Assumes A0 measures the voltage across one of three series 5.1 kΩ resistors.</p>
+
+    <section class="measurements" aria-label="Calculated measurements" aria-live="polite">
+      <article class="reading">
+        <h2>Voltage</h2>
+        <p><span id="voltage">--.---</span><span class="unit">V</span></p>
+        <small>Across all three resistors</small>
+      </article>
+      <article class="reading">
+        <h2>Current</h2>
+        <p><span id="current">--.---</span><span class="unit">mA</span></p>
+        <small>Through the resistor string</small>
+      </article>
+      <article class="reading">
+        <h2>Power</h2>
+        <p><span id="power">--.---</span><span class="unit">mW</span></p>
+        <small>Voltage × current</small>
+      </article>
     </section>
+
+    <p class="status-row">Serial: <span id="status">Disconnected</span></p>
 
     <section class="plot">
       <div class="plot-heading">
-        <h2>Voltage over time</h2>
+        <h2>Power over time <span class="graph-unit">(mW)</span></h2>
         <button id="clear" class="secondary" type="button">Clear graph</button>
       </div>
-      <canvas id="chart" aria-label="Graph of A0 voltage over time"></canvas>
+      <canvas id="chart" aria-label="Graph of calculated power over time"></canvas>
     </section>
     <p id="error" role="alert"></p>
     <footer>9600 baud · Latest 120 readings · Use localhost in Chrome or Edge</footer>

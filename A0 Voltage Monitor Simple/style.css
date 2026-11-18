@@ -32,30 +32,45 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 button:disabled { opacity: .6; cursor: wait; }
 button.secondary { padding: 8px 12px; color: #dce5e7; background: #26363e; }
 
+.assumption { margin: 20px 0; color: #b6c6ca; font-size: 13px; }
+
+.measurements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
 .reading {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 28px 0 16px;
-  padding: 22px;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 18px;
   border: 1px solid #2c4149;
   border-radius: 8px;
   background: #17252c;
-  font: 48px Consolas, monospace;
+}
+
+.reading h2 { margin: 0 0 18px; color: #91a4aa; font-size: 13px; font-weight: 500; }
+.reading p {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0 0 12px;
+  font: clamp(24px, 4vw, 36px) Consolas, monospace;
 }
 
 .unit { color: #91a4aa; font-size: 18px; }
-#status { margin-left: auto; color: #91a4aa; font: 13px "Segoe UI", Arial, sans-serif; }
+.reading small { color: #91a4aa; font-size: 11px; }
+.status-row { color: #91a4aa; font-size: 12px; }
+#status { color: #91a4aa; }
 #status.connected { color: #54d6bd; }
 
 .plot { padding: 18px; border: 1px solid #2c4149; border-radius: 8px; background: #17252c; }
 .plot-heading h2 { margin: 0; font-size: 16px; }
+.graph-unit { color: #91a4aa; font-size: 12px; font-weight: 400; }
 canvas { display: block; width: 100%; height: 280px; margin-top: 16px; }
 #error { min-height: 20px; color: #ff9a91; font-size: 13px; }
 footer { color: #91a4aa; font-size: 12px; }
 
 @media (max-width: 500px) {
   main { margin-top: 28px; }
-  .reading { padding: 17px; font-size: 38px; }
+  header { align-items: flex-start; flex-direction: column; }
+  .measurements { grid-template-columns: 1fr; gap: 0; }
+  .reading p { font-size: 34px; }
   canvas { height: 220px; }
 }
