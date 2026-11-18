@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <title>A0 Voltage Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FIELD INSTRUMENTATION / 01</p>
+        <h1>A0 Voltage Monitor</h1>
+        <p class="subtitle">Live Arduino Uno analog input reading</p>
+      </div>
+      <div class="connection-block">
+        <div class="status-line">
+          <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+          <span id="connection-status" role="status" aria-live="polite">Disconnected</span>
+        </div>
+        <button id="connect-button" class="button button-primary" type="button">Connect Arduino</button>
+      </div>
+    </header>
+
+    <section class="measurements" aria-label="Live A0 measurement">
+      <article class="measurement-card">
+        <div class="card-heading"><span class="card-mark voltage-mark"></span><h2>A0 input voltage</h2></div>
+        <p class="measurement"><span id="a0-voltage-value">--.---</span><span class="unit">V</span></p>
+        <p class="card-note">ARDUINO A0 / ADC</p>
+      </article>
+    </section>
+
+    <section class="panel graph-panel" aria-labelledby="graph-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">LIVE TRACE</p>
+          <h2 id="graph-title">A0 voltage over time</h2>
+        </div>
+        <button id="reset-graph-button" class="button button-secondary" type="button">Reset graph</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="a0-chart" role="img" aria-label="Real-time voltage measured at Arduino A0"></canvas>
+      </div>
+      <div class="chart-axis-labels"><span>TIME</span><span>A0 VOLTAGE (V)</span></div>
+    </section>
+
+    <section class="details-grid">
+      <article class="panel detail-panel">
+        <div class="panel-heading compact-heading">
+          <div><p class="eyebrow">SERIAL LINK</p><h2>Acquisition</h2></div>
+          <span id="live-indicator" class="live-indicator"><span></span> LIVE</span>
+        </div>
+        <dl class="readout-list">
+          <div><dt>Last update</dt><dd id="last-update">—</dd></div>
+          <div><dt>Last A0 reading</dt><dd id="last-serial-data" class="serial-data">—</dd></div>
+        </dl>
+        <p id="serial-error" class="error-message" role="alert" hidden></p>
+      </article>
+      <article class="panel detail-panel controls-panel">
+        <div class="panel-heading compact-heading">
+          <div><p class="eyebrow">SESSION</p><h2>Readings</h2></div>
+        </div>
+        <p class="controls-note">The graph keeps the latest 90 valid A0 readings.</p>
+        <button id="clear-readings-button" class="button button-secondary" type="button">Clear readings</button>
+      </article>
+    </section>
+
+    <footer>
+      <span>USB SERIAL · 9600 BAUD</span>
+      <span>Use Chrome or Edge on localhost or HTTPS</span>
+    </footer>
+  </main>
+</body>
+</html>
