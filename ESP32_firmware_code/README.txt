@@ -30,10 +30,14 @@ For the browser, the user needs the Wi-Fi network name, its password, and the
 URL above (http://192.168.4.1). The access-point IP is explicitly set by the
 sketch and stays the same when the device is moved to another location.
 
-The power dial is scaled from 0 to 1.30 mW for visual presentation. This is a
-display range, not a sensor or hardware limit. Above 1.30 mW the dial fills and
-the page marks the reading as above range while continuing to show its actual
-numeric value. The serial measurement output is unchanged.
+Gauge ranges were selected from the 3,849 readings in the root-level
+"serial monitor sample output.txt": observed voltage 0.012-0.940 V, current
+0-2.3 mA, and power 0-2.162 mW. The display scales start at zero and end at
+1.00 V, 2.00 mA, and 1.70 mW, respectively. These are display scales, not
+sensor or hardware limits. The sample current peak (2.3 mA) and power peak
+(2.162 mW) exceed their dial ranges. If a reading exceeds its dial range, the
+arc caps and the page flags it while continuing to show the actual numeric
+value. Serial output is unchanged.
 
 Upload the sketch again after editing the dashboard or its embedded copy in
 ESP32_for_micro/web_page.h. The ESP32 serves the embedded page, so changes to

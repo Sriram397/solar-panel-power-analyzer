@@ -128,16 +128,17 @@
     }
     .radial::before { inset: 9%; }
     .radial::after { inset: 16%; border-style: dashed; opacity: .46; }
-    .radial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
-    .radial .orbit { fill: none; stroke: color-mix(in srgb, var(--accent) 67%, transparent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 285 430; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+    .radial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .radial .gauge-track { fill: none; stroke: rgba(164, 184, 194, .13); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 75 100; }
+    .radial .orbit { fill: none; stroke: color-mix(in srgb, var(--accent) 78%, transparent); stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 0 100; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); transition: stroke-dasharray .45s ease; }
     .radial .track { fill: none; stroke: rgba(164, 184, 194, .10); stroke-width: 1; }
     .readout { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: center; gap: 7px; }
     .value { color: #f3f7f8; font-size: clamp(32px, 4vw, 46px); font-weight: 650; letter-spacing: -.06em; font-variant-numeric: tabular-nums; text-shadow: 0 0 25px color-mix(in srgb, var(--accent) 22%, transparent); }
     .unit { color: var(--accent); font-size: 14px; font-weight: 700; }
     .radial-caption { position: absolute; z-index: 1; top: 68%; color: #8797a2; font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
     .power-dial .radial-caption { top: 67%; }
-    .power-dial .dial-track { fill: none; stroke: rgba(164, 184, 194, .13); stroke-width: 7; stroke-linecap: round; }
-    .power-dial .dial-progress { fill: none; stroke: url(#power-gradient); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 100; filter: drop-shadow(0 0 5px rgba(255, 193, 95, .4)); transition: stroke-dasharray .45s ease; }
+    .power-dial .gauge-track { stroke-width: 7; }
+    .power-dial .dial-progress { stroke: url(#power-gradient); stroke-width: 7; filter: drop-shadow(0 0 5px rgba(255, 193, 95, .4)); }
     .dial-limits { position: absolute; right: 20%; bottom: 7%; left: 20%; z-index: 1; display: flex; justify-content: space-between; color: #a4b0b8; font: 9px ui-monospace, SFMono-Regular, Consolas, monospace; }
     .dial-range-status { display: block; margin-top: 5px; color: #7f8d98; font-size: 10px; }
     .dial-range-status.over { color: #ff9a76; }
@@ -226,12 +227,16 @@
           <span class="card-index">01 / BUS</span>
         </div>
         <div class="radial">
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="78"></circle><circle class="orbit" cx="100" cy="100" r="78"></circle></svg>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge-track" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle><circle id="voltage-arc" class="orbit" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle></svg>
           <div class="readout"><span class="value" id="voltage">--.---</span><span class="unit">V</span></div>
           <span class="radial-caption">Bus voltage</span>
+          <div class="dial-limits"><span>0</span><span id="voltage-max-label">1.00 V</span></div>
         </div>
         <div class="card-footer">
-          <span class="reading-type">INA219 bus measurement</span>
+          <div>
+            <span class="reading-type">INA219 bus measurement</span>
+            <span class="dial-range-status" id="voltage-range-status">Dial scale · 0–1.00 V</span>
+          </div>
           <code class="formula">V = V<sub>bus</sub></code>
         </div>
       </article>
@@ -242,12 +247,16 @@
           <span class="card-index">02 / SHUNT</span>
         </div>
         <div class="radial">
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="78"></circle><circle class="orbit" cx="100" cy="100" r="78"></circle></svg>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge-track" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle><circle id="current-arc" class="orbit" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle></svg>
           <div class="readout"><span class="value" id="current">--.---</span><span class="unit">mA</span></div>
           <span class="radial-caption">Measured current</span>
+          <div class="dial-limits"><span>0</span><span id="current-max-label">2.00 mA</span></div>
         </div>
         <div class="card-footer">
-          <span class="reading-type">INA219 shunt measurement</span>
+          <div>
+            <span class="reading-type">INA219 shunt measurement</span>
+            <span class="dial-range-status" id="current-range-status">Dial scale · 0–2.00 mA</span>
+          </div>
           <code class="formula">I = I<sub>shunt</sub></code>
         </div>
       </article>
@@ -266,17 +275,17 @@
                 <stop offset="100%" stop-color="#8ee38a"></stop>
               </linearGradient>
             </defs>
-            <path class="dial-track" pathLength="100" d="M 44.845 155.155 A 78 78 0 1 1 155.155 155.155"></path>
-            <path id="power-arc" class="dial-progress" pathLength="100" d="M 44.845 155.155 A 78 78 0 1 1 155.155 155.155"></path>
+            <circle class="gauge-track" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle>
+            <circle id="power-arc" class="orbit dial-progress" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)"></circle>
           </svg>
           <div class="readout"><span class="value" id="power">--.---</span><span class="unit">mW</span></div>
           <span class="radial-caption">Calculated power</span>
-          <div class="dial-limits"><span>0</span><span id="power-max-label">1.30 mW</span></div>
+          <div class="dial-limits"><span>0</span><span id="power-max-label">1.70 mW</span></div>
         </div>
         <div class="card-footer">
           <div>
             <span class="reading-type">Voltage multiplied by current</span>
-            <span class="dial-range-status" id="power-range-status">Dial scale · 0–1.30 mW</span>
+            <span class="dial-range-status" id="power-range-status">Dial scale · 0–1.70 mW</span>
           </div>
           <code class="formula">P = V × I</code>
         </div>
@@ -303,14 +312,47 @@
       current: document.getElementById("current"),
       power: document.getElementById("power")
     };
-    const powerArc = document.getElementById("power-arc");
-    const powerMaxLabel = document.getElementById("power-max-label");
-    const powerRangeStatus = document.getElementById("power-range-status");
-    // Display scale only; it is not a sensor or hardware limit.
-    const POWER_DIAL_MAX_MW = 1.3;
+    const gauges = {
+      voltage: {
+        arc: document.getElementById("voltage-arc"),
+        maxLabel: document.getElementById("voltage-max-label"),
+        rangeStatus: document.getElementById("voltage-range-status"),
+        max: 1.0,
+        unit: "V",
+        scaleLabel: "1.00 V"
+      },
+      current: {
+        arc: document.getElementById("current-arc"),
+        maxLabel: document.getElementById("current-max-label"),
+        rangeStatus: document.getElementById("current-range-status"),
+        max: 2.0,
+        unit: "mA",
+        scaleLabel: "2.00 mA"
+      },
+      power: {
+        arc: document.getElementById("power-arc"),
+        maxLabel: document.getElementById("power-max-label"),
+        rangeStatus: document.getElementById("power-range-status"),
+        max: 1.7,
+        unit: "mW",
+        scaleLabel: "1.70 mW"
+      }
+    };
     const readingPattern = /Voltage:\s*(-?\d+(?:\.\d+)?)\s*V\s*\|\s*Current:\s*(-?\d+(?:\.\d+)?)\s*mA\s*\|\s*Power:\s*(-?\d+(?:\.\d+)?)\s*mW/;
 
-    powerMaxLabel.textContent = `${POWER_DIAL_MAX_MW.toFixed(2)} mW`;
+    for (const gauge of Object.values(gauges)) {
+      gauge.maxLabel.textContent = gauge.scaleLabel;
+    }
+
+    function updateGauge(gauge, value) {
+      const dialFill = Math.min(Math.max(value / gauge.max, 0), 1) * 75;
+      gauge.arc.style.strokeDasharray = `${dialFill} 100`;
+      const overDialRange = value > gauge.max;
+      gauge.rangeStatus.textContent = overDialRange
+        ? `Above dial range · capped at ${gauge.scaleLabel}`
+        : `Dial scale · 0–${gauge.scaleLabel}`;
+      gauge.rangeStatus.classList.toggle("over", overDialRange);
+    }
 
     async function updateReadings() {
       try {
@@ -320,17 +362,15 @@
         const match = line.match(readingPattern);
         if (!match) throw new Error("Waiting for a valid INA219 reading");
 
-        fields.voltage.textContent = Number(match[1]).toFixed(3);
-        fields.current.textContent = Number(match[2]).toFixed(3);
+        const voltageV = Number(match[1]);
+        const currentMa = Number(match[2]);
         const powerMw = Number(match[3]);
+        fields.voltage.textContent = voltageV.toFixed(3);
+        fields.current.textContent = currentMa.toFixed(3);
         fields.power.textContent = powerMw.toFixed(3);
-        const dialFill = Math.min(Math.max(powerMw / POWER_DIAL_MAX_MW, 0), 1) * 100;
-        powerArc.style.strokeDasharray = `${dialFill} 100`;
-        const overDialRange = powerMw > POWER_DIAL_MAX_MW;
-        powerRangeStatus.textContent = overDialRange
-          ? `Above dial range · capped at ${POWER_DIAL_MAX_MW.toFixed(2)} mW`
-          : `Dial scale · 0–${POWER_DIAL_MAX_MW.toFixed(2)} mW`;
-        powerRangeStatus.classList.toggle("over", overDialRange);
+        updateGauge(gauges.voltage, voltageV);
+        updateGauge(gauges.current, currentMa);
+        updateGauge(gauges.power, powerMw);
         connection.dataset.state = "live";
         connectionText.textContent = "Live";
         updated.textContent = `Last update · ${new Date().toLocaleTimeString()}`;
