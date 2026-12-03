@@ -1,0 +1,288 @@
+00:30:22.902 -> ets Jul 29 2019 12:21:46
+00:30:22.902 -> 
+00:30:22.902 -> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+00:30:22.902 -> configsip: 0, SPIWP:0xee
+00:30:22.902 -> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+00:30:22.902 -> mode:DIO, clock div:1
+00:30:22.902 -> load:0x3fff0030,len:4876
+00:30:22.902 -> ho 0 tail 12 room 4
+00:30:22.902 -> load:0x40078000,len:16532
+00:30:22.902 -> load:0x40080400,len:3500
+00:30:22.902 -> entry 0x400805b4
+00:30:23.025 -> INA219 ready; output: bus voltage | current | power
+00:30:23.511 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:24.026 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:24.507 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:25.022 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:25.500 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:25.994 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:26.517 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:27.025 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:27.518 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:28.009 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:28.517 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:29.021 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:29.523 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:30.004 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:30.508 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:30:31.017 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:31.523 -> Voltage: 0.020 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:32.012 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:32.515 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:33.021 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:33.521 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:33.995 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:30:34.502 -> Voltage: 0.016 V | Current: -0.100 mA | Power: -0.002 mW
+00:30:35.007 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:35.495 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:30:35.995 -> Voltage: 0.012 V | Current: -0.300 mA | Power: -0.004 mW
+00:30:36.509 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:37.033 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:37.524 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:38.024 -> Voltage: 0.012 V | Current: 0.100 mA | Power: 0.001 mW
+00:30:38.499 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:39.000 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:30:39.536 -> Voltage: 0.012 V | Current: 0.100 mA | Power: 0.001 mW
+00:30:40.005 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:30:40.507 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:41.019 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:41.513 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:41.995 -> Voltage: 0.016 V | Current: -0.100 mA | Power: -0.002 mW
+00:30:42.500 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:43.007 -> Voltage: 0.020 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:43.533 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:44.022 -> Voltage: 0.016 V | Current: -0.100 mA | Power: -0.002 mW
+00:30:44.534 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:45.009 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:45.536 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:46.034 -> Voltage: 0.012 V | Current: 0.200 mA | Power: 0.002 mW
+00:30:46.530 -> Voltage: 0.020 V | Current: 0.200 mA | Power: 0.004 mW
+00:30:46.997 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:47.503 -> Voltage: 0.016 V | Current: -0.400 mA | Power: -0.006 mW
+00:30:48.003 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:48.526 -> Voltage: 0.020 V | Current: -0.200 mA | Power: -0.004 mW
+00:30:48.995 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:49.515 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:30:49.996 -> Voltage: 0.020 V | Current: 0.200 mA | Power: 0.004 mW
+00:30:50.500 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:50.991 -> Voltage: 0.020 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:51.503 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:52.017 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:52.492 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:53.016 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:53.492 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:53.992 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:54.509 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:55.031 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:30:55.531 -> Voltage: 0.016 V | Current: -0.100 mA | Power: -0.002 mW
+00:30:56.011 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:30:56.507 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:57.008 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:57.499 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:30:58.023 -> Voltage: 0.016 V | Current: -0.400 mA | Power: -0.006 mW
+00:30:58.497 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:30:58.997 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:30:59.505 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:30:59.997 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:00.492 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:01.026 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:01.492 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:02.039 -> Voltage: 0.020 V | Current: -0.200 mA | Power: -0.004 mW
+00:31:02.523 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:03.023 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:03.534 -> Voltage: 0.024 V | Current: -0.200 mA | Power: -0.005 mW
+00:31:04.036 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:04.520 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:04.998 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:05.519 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:06.006 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:06.511 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:06.993 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:07.509 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:08.002 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:08.509 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:08.993 -> Voltage: 0.012 V | Current: -0.300 mA | Power: -0.004 mW
+00:31:09.525 -> Voltage: 0.016 V | Current: -0.300 mA | Power: -0.005 mW
+00:31:10.028 -> Voltage: 0.012 V | Current: -0.400 mA | Power: -0.005 mW
+00:31:10.508 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:11.030 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:11.497 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:12.004 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:12.515 -> Voltage: 0.016 V | Current: -0.200 mA | Power: -0.003 mW
+00:31:13.010 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:31:13.530 -> Voltage: 0.012 V | Current: -0.200 mA | Power: -0.002 mW
+00:31:14.036 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:32.430 -> ets Jul 29 2019 12:21:46
+00:31:32.430 -> 
+00:31:32.430 -> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+00:31:32.430 -> configsip: 0, SPIWP:0xee
+00:31:32.430 -> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+00:31:32.430 -> mode:DIO, clock div:1
+00:31:32.430 -> load:0x3fff0030,len:4876
+00:31:32.430 -> ho 0 tail 12 room 4
+00:31:32.430 -> load:0x40078000,len:16532
+00:31:32.430 -> load:0x40080400,len:3500
+00:31:32.430 -> entry 0x400805b4
+00:31:32.482 -> INA219 ready; output: bus voltage | current | power
+00:31:32.994 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:33.487 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:34.039 -> ets Jul 29 2019 12:21:46
+00:31:34.039 -> 
+00:31:34.039 -> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+00:31:34.079 -> configsip: 0, SPIWP:0xee
+00:31:34.079 -> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+00:31:34.079 -> mode:DIO, clock div:1
+00:31:34.079 -> load:0x3fff0030,len:4876
+00:31:34.079 -> ho 0 tail 12 room 4
+00:31:34.079 -> load:0x40078000,len:16532
+00:31:34.079 -> load:0x40080400,len:3500
+00:31:34.079 -> entry 0x400805b4
+00:31:34.203 -> INA219 ready; output: bus voltage | current | power
+00:31:34.669 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:35.175 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:35.697 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:36.191 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:36.686 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:37.206 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:37.690 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:38.207 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:38.670 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:39.208 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:39.705 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:40.207 -> Voltage: 0.012 V | Current: 0.200 mA | Power: 0.002 mW
+00:31:40.700 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:41.196 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:41.673 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:42.217 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:42.692 -> Voltage: 0.012 V | Current: 0.400 mA | Power: 0.005 mW
+00:31:43.199 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:43.669 -> Voltage: 0.012 V | Current: 0.200 mA | Power: 0.002 mW
+00:31:44.174 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:44.675 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:45.190 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:45.670 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:46.205 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:46.715 -> Voltage: 0.020 V | Current: 0.200 mA | Power: 0.004 mW
+00:31:47.175 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:47.716 -> Voltage: 0.020 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:48.191 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:48.699 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:49.176 -> Voltage: 0.012 V | Current: 0.300 mA | Power: 0.004 mW
+00:31:49.671 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:50.196 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:50.693 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:51.200 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:51.710 -> Voltage: 0.016 V | Current: 0.400 mA | Power: 0.006 mW
+00:31:52.174 -> Voltage: 0.012 V | Current: 0.300 mA | Power: 0.004 mW
+00:31:52.709 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:53.178 -> Voltage: 0.020 V | Current: 0.300 mA | Power: 0.006 mW
+00:31:53.708 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:54.193 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:54.674 -> Voltage: 0.020 V | Current: 0.100 mA | Power: 0.002 mW
+00:31:55.174 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:55.682 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:56.199 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:31:56.703 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:57.178 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:57.674 -> Voltage: 0.020 V | Current: 0.200 mA | Power: 0.004 mW
+00:31:58.205 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:31:58.716 -> Voltage: 0.104 V | Current: 0.100 mA | Power: 0.010 mW
+00:31:59.209 -> Voltage: 0.116 V | Current: 0.000 mA | Power: 0.000 mW
+00:31:59.674 -> Voltage: 0.132 V | Current: 0.100 mA | Power: 0.013 mW
+00:32:00.207 -> Voltage: 0.196 V | Current: 0.400 mA | Power: 0.078 mW
+00:32:00.715 -> Voltage: 0.220 V | Current: 0.500 mA | Power: 0.110 mW
+00:32:01.194 -> Voltage: 0.460 V | Current: 1.400 mA | Power: 0.644 mW
+00:32:01.679 -> Voltage: 0.388 V | Current: 1.000 mA | Power: 0.388 mW
+00:32:02.195 -> Voltage: 0.476 V | Current: 0.900 mA | Power: 0.428 mW
+00:32:02.691 -> Voltage: 0.368 V | Current: 0.900 mA | Power: 0.331 mW
+00:32:03.219 -> Voltage: 0.368 V | Current: 0.900 mA | Power: 0.331 mW
+00:32:03.678 -> Voltage: 0.368 V | Current: 1.000 mA | Power: 0.368 mW
+00:32:04.202 -> Voltage: 0.424 V | Current: 1.100 mA | Power: 0.466 mW
+00:32:04.683 -> Voltage: 0.364 V | Current: 1.100 mA | Power: 0.400 mW
+00:32:05.204 -> Voltage: 0.432 V | Current: 0.900 mA | Power: 0.389 mW
+00:32:05.692 -> Voltage: 0.396 V | Current: 1.100 mA | Power: 0.436 mW
+00:32:06.183 -> Voltage: 0.408 V | Current: 1.200 mA | Power: 0.490 mW
+00:32:06.691 -> Voltage: 0.424 V | Current: 0.800 mA | Power: 0.339 mW
+00:32:07.200 -> Voltage: 0.260 V | Current: 0.600 mA | Power: 0.156 mW
+00:32:07.703 -> Voltage: 0.228 V | Current: 0.500 mA | Power: 0.114 mW
+00:32:08.212 -> Voltage: 0.220 V | Current: 0.300 mA | Power: 0.066 mW
+00:32:08.685 -> Voltage: 0.208 V | Current: 0.600 mA | Power: 0.125 mW
+00:32:09.196 -> Voltage: 0.136 V | Current: 0.000 mA | Power: 0.000 mW
+00:32:09.693 -> Voltage: 0.156 V | Current: 0.400 mA | Power: 0.062 mW
+00:32:10.191 -> Voltage: 0.236 V | Current: 0.500 mA | Power: 0.118 mW
+00:32:10.696 -> Voltage: 0.272 V | Current: 0.500 mA | Power: 0.136 mW
+00:32:11.212 -> Voltage: 0.348 V | Current: 0.900 mA | Power: 0.313 mW
+00:32:11.683 -> Voltage: 0.300 V | Current: 0.300 mA | Power: 0.090 mW
+00:32:12.215 -> Voltage: 0.392 V | Current: 1.000 mA | Power: 0.392 mW
+00:32:12.701 -> Voltage: 0.292 V | Current: 0.700 mA | Power: 0.204 mW
+00:32:13.175 -> Voltage: 0.336 V | Current: 0.900 mA | Power: 0.302 mW
+00:32:13.691 -> Voltage: 0.340 V | Current: 0.900 mA | Power: 0.306 mW
+00:32:14.197 -> Voltage: 0.364 V | Current: 1.000 mA | Power: 0.364 mW
+00:32:14.693 -> Voltage: 0.444 V | Current: 0.900 mA | Power: 0.400 mW
+00:32:15.211 -> Voltage: 0.384 V | Current: 0.700 mA | Power: 0.269 mW
+00:32:15.715 -> Voltage: 0.308 V | Current: 0.800 mA | Power: 0.246 mW
+00:32:16.201 -> Voltage: 0.388 V | Current: 0.900 mA | Power: 0.349 mW
+00:32:16.705 -> Voltage: 0.380 V | Current: 0.700 mA | Power: 0.266 mW
+00:32:17.213 -> Voltage: 0.248 V | Current: 0.600 mA | Power: 0.149 mW
+00:32:17.696 -> Voltage: 0.192 V | Current: 0.500 mA | Power: 0.096 mW
+00:32:18.174 -> Voltage: 0.132 V | Current: 0.100 mA | Power: 0.013 mW
+00:32:18.711 -> Voltage: 0.144 V | Current: 0.500 mA | Power: 0.072 mW
+00:32:19.189 -> Voltage: 0.064 V | Current: 0.000 mA | Power: 0.000 mW
+00:32:19.682 -> Voltage: 0.088 V | Current: 0.200 mA | Power: 0.018 mW
+00:32:20.209 -> Voltage: 0.392 V | Current: 0.900 mA | Power: 0.353 mW
+00:32:20.713 -> Voltage: 0.780 V | Current: 2.000 mA | Power: 1.560 mW
+00:32:21.214 -> Voltage: 0.800 V | Current: 1.800 mA | Power: 1.440 mW
+00:32:21.676 -> Voltage: 0.808 V | Current: 2.000 mA | Power: 1.616 mW
+00:32:22.214 -> Voltage: 0.796 V | Current: 2.000 mA | Power: 1.592 mW
+00:32:22.685 -> Voltage: 0.760 V | Current: 1.700 mA | Power: 1.292 mW
+00:32:23.212 -> Voltage: 0.684 V | Current: 1.600 mA | Power: 1.094 mW
+00:32:23.715 -> Voltage: 0.748 V | Current: 1.700 mA | Power: 1.272 mW
+00:32:24.180 -> Voltage: 0.748 V | Current: 1.800 mA | Power: 1.346 mW
+00:32:24.714 -> Voltage: 0.788 V | Current: 2.000 mA | Power: 1.576 mW
+00:32:25.196 -> Voltage: 0.788 V | Current: 2.100 mA | Power: 1.655 mW
+00:32:25.675 -> Voltage: 0.780 V | Current: 1.800 mA | Power: 1.404 mW
+00:32:26.193 -> Voltage: 0.724 V | Current: 1.500 mA | Power: 1.086 mW
+00:32:26.700 -> Voltage: 0.748 V | Current: 1.700 mA | Power: 1.272 mW
+00:32:27.193 -> Voltage: 0.612 V | Current: 1.400 mA | Power: 0.857 mW
+00:32:27.680 -> Voltage: 0.616 V | Current: 1.400 mA | Power: 0.862 mW
+00:32:28.202 -> Voltage: 0.652 V | Current: 1.600 mA | Power: 1.043 mW
+00:32:28.711 -> Voltage: 0.768 V | Current: 2.100 mA | Power: 1.613 mW
+00:32:29.213 -> Voltage: 0.888 V | Current: 2.200 mA | Power: 1.954 mW
+00:32:29.692 -> Voltage: 0.076 V | Current: 0.100 mA | Power: 0.008 mW
+00:32:30.192 -> Voltage: 0.048 V | Current: 0.100 mA | Power: 0.005 mW
+00:32:30.686 -> Voltage: 0.100 V | Current: 0.300 mA | Power: 0.030 mW
+00:32:31.212 -> Voltage: 0.164 V | Current: 0.200 mA | Power: 0.033 mW
+00:32:31.704 -> Voltage: 0.136 V | Current: 0.200 mA | Power: 0.027 mW
+00:32:32.196 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:32.698 -> Voltage: 0.020 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:33.213 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:32:33.686 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:34.209 -> Voltage: 0.016 V | Current: 0.400 mA | Power: 0.006 mW
+00:32:34.703 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:35.214 -> Voltage: 0.020 V | Current: 0.300 mA | Power: 0.006 mW
+00:32:35.678 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:36.177 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:36.682 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:37.191 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:37.720 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:38.203 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:38.689 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:39.192 -> Voltage: 0.016 V | Current: 0.000 mA | Power: 0.000 mW
+00:32:39.701 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:40.181 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:40.696 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:41.194 -> Voltage: 0.012 V | Current: 0.100 mA | Power: 0.001 mW
+00:32:41.676 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:42.207 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:42.711 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:43.200 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:43.679 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:44.193 -> Voltage: 0.016 V | Current: 0.400 mA | Power: 0.006 mW
+00:32:44.696 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:45.196 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:45.676 -> Voltage: 0.016 V | Current: 0.200 mA | Power: 0.003 mW
+00:32:46.214 -> Voltage: 0.016 V | Current: 0.100 mA | Power: 0.002 mW
+00:32:46.706 -> Voltage: 0.016 V | Current: 0.300 mA | Power: 0.005 mW
+00:32:47.187 -> Voltage: 0.012 V | Current: 0.000 mA | Power: 0.000 mW
+00:32:47.681 -> Voltage: 0.016 V | Current: 0.500 mA | Power: 0.008 mW
+00:32:48.177 -> Voltage: 0.012 V | Current: 0.300 mA | Power: 0.004 mW

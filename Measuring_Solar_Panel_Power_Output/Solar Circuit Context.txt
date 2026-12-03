@@ -1,0 +1,28 @@
+SOLAR PANEL (+)
+       |
+       |
+   INA219 VIN+
+       |
+   [INA219 SHUNT]
+       |
+   INA219 VIN-
+       |
+    220 Ω
+       |
+    220 Ω
+       |
+       |
+SOLAR PANEL (-)
+       |
+       +---------- ESP32 GND
+       |
+       +---------- INA219 GND
+
+
+ESP32 3V3 -------- INA219 VCC
+ESP32 GPIO 23 ---- INA219 SDA
+ESP32 GPIO 22 ---- INA219 SCL
+
+The sketch reports voltage and current as absolute magnitudes, then calculates
+power from those positive magnitudes. This removes polarity/direction
+information; zero readings remain zero.
