@@ -29,14 +29,21 @@ User-provided configuration
 Wiring interpretation used by the example sketch
 ================================================
 
-The resistor path is interpreted as:
+The resistor path is:
 
-  ESP32 3V3 ---- R1 (220 ohms) ------ INA219 VIN+
-                                      INA219 VIN-
-                                            |
-                                 R2 (220 ohms)
-                                            |
-  ESP32 GND --------------------------------+
+  ESP32 3.3V
+      |
+    R1 (220 ohms)
+      |
+  INA219 VIN+
+      |
+  [Internal shunt]
+      |
+  INA219 VIN-
+      |
+    R2 (220 ohms)
+      |
+  ESP32 GND
 
 In other words, the INA219 VIN+ and VIN- terminals are inserted in series
 between the two resistors. INA219 VCC and GND power the sensor separately,
