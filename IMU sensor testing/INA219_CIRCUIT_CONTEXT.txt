@@ -1,0 +1,63 @@
+ESP32 + INA219 - CURRENT CIRCUIT CONFIGURATION
+
+User-provided configuration
+===========================
+
+## 1. Resistor circuit
+
+- Two 220-ohm resistors connected in series.
+- One end of the series connection is connected to ESP32 3.3 V.
+- The other end is connected to ESP32 GND.
+- The connection between the two resistors passes through the INA219 module before reaching GND.
+
+## 2. INA219 power connections
+
+- VCC -> ESP32 3.3 V
+- GND -> ESP32 GND
+
+## 3. I2C connections
+
+- SCL (Serial Clock) -> ESP32 GPIO 22
+- SDA (Serial Data) -> ESP32 GPIO 23
+
+## 4. Controller
+
+- Board: ESP32 DevKit
+- Supply voltage: 3.3 V
+
+
+Wiring interpretation used by the example sketch
+================================================
+
+The resistor path is interpreted as:
+
+  ESP32 3V3 ---- R1 (220 ohms) ------ INA219 VIN+
+                                      INA219 VIN-
+                                            |
+                                 R2 (220 ohms)
+                                            |
+  ESP32 GND --------------------------------+
+
+In other words, the INA219 VIN+ and VIN- terminals are inserted in series
+between the two resistors. INA219 VCC and GND power the sensor separately,
+and ESP32 GND, INA219 GND, and the resistor circuit's low end share ground.
+
+The INA219 reports the bus voltage at VIN- relative to GND, current through
+the series path, and the sketch calculates output power as bus voltage times
+current. This is a small resistor-load test, not a solar-panel or variable-load
+test.
+
+With two 220-ohm resistors across 3.3 V, the approximate current is
+3.3 V / 440 ohms = 7.5 mA, ignoring the INA219 shunt and resistor tolerances.
+
+Check that the INA219 breakout supports 3.3 V supply/logic and verify its
+shunt and calibration configuration. Do not connect a solar panel or another
+higher-voltage source to this test circuit.
+
+Sketch: IMU sensor testing.ino
+Serial Monitor baud rate: 115200
+Serial output: bus voltage (V), current (mA), and calculated power (mW) on each
+measurement line.
+
+Note: INA219 is a current/voltage/power monitor, not an IMU (inertial
+measurement unit). The folder name is retained as requested.
