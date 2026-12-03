@@ -1,0 +1,89 @@
+SOLAR PANEL POWER ANALYZER - QUICK REPOSITORY GUIDE
+
+This repository currently contains Arduino Uno sketches. Both measurement
+projects read analog pin A0; there is no ESP32 firmware in the repository.
+This guide is a quick starting point. Read the README in each project before
+connecting hardware.
+
+
+PROJECT FOLDERS
+===============
+
+Microcontroller_Test/
+  Microcontroller_Test.ino
+  Basic Uno serial test. Prints a greeting and elapsed time over USB. It does
+  not read a solar panel or any analog sensor.
+
+Arduino Uno A0 Backup Monitor/
+  firmware/solar_monitor.ino
+  dashboard/
+  The simplest measurement project. Reads voltage at Uno A0 and displays that
+  A0 voltage in a browser. It does not calculate source voltage, current, or
+  power. Use this as the first measurement project to bring up.
+
+Arduino Uno A0 Voltage Power Monitor/
+  Uno_A0_Voltage_Power_Monitor/Uno_A0_Voltage_Power_Monitor.ino
+  index.html, script.js, style.css
+  Reads A0 voltage. The browser then estimates source voltage, current through
+  the assumed three-resistor string, and power. These are not measurements of
+  current through a separate variable load. Follow the corrected resistor
+  diagram in this project's README exactly; do not rely on the calculations if
+  your physical wiring differs.
+
+PROJECT_OVERVIEW_AND_SAFETY_BACKUP.txt
+  Longer technical description, diagrams, pin information, limitations, and an
+  example (not repository-integrated) ESP32 + INA219 starter sketch.
+
+
+SUGGESTED FIRST STEPS
+====================
+
+1. Start with Arduino Uno A0 Backup Monitor. Open its README and understand the
+   A0 divider and safety requirements before connecting any source.
+2. With the measurement input disconnected from the solar panel, upload
+   firmware/solar_monitor.ino using Arduino IDE. Select Arduino Uno and the
+   correct USB port.
+3. Check basic serial output at 9600 baud. The sketch sends a header once,
+   followed by A0 voltage values about four times per second.
+4. If the board behaves as expected, test the A0 measurement using a known,
+   safely limited low-voltage source and a multimeter. Keep A0 within the Uno's
+   permitted input range. Do not connect an unknown panel directly to A0.
+5. To see the backup dashboard, serve dashboard/index.html from localhost with
+   VS Code Live Server, then use a recent Chrome or Edge browser. Close Serial
+   Monitor before the browser connects to the USB serial port.
+6. Only after the A0 voltage path is understood, try Arduino Uno A0 Voltage
+   Power Monitor. Read its README and verify the three-resistor circuit. The
+   dashboard calculations describe the resistor string only, not a separate
+   load. Do not use those calculated values as actual solar-panel load current
+   or power.
+
+
+COMMON UPLOAD AND DASHBOARD NOTES
+=================================
+
+- The Uno sketches communicate over USB serial at 9600 baud.
+- In Arduino IDE, select the Uno board and the correct port before uploading.
+- Serial Monitor/Plotter and the browser dashboard generally cannot use the
+  same serial port simultaneously. Close the one you are not using.
+- Web Serial requires a supported Chrome/Edge browser and a secure context such
+  as localhost. Open the appropriate project's index.html through Live Server.
+- The voltage/power dashboard assumes numeric A0 readings at 9600 baud. It
+  does not accept an ESP32 INA219 CSV stream.
+- The INA219/ESP32 design is a future stage. Confirm the exact board and module
+  before using the example sketch or wiring notes in the longer overview.
+
+
+SAFETY REMINDERS
+================
+
+- Treat both current projects as prototypes, not as protective or certified
+  equipment. No connected hardware is presumed tested.
+- Verify worst-case solar-panel open-circuit voltage and short-circuit current,
+  divider/resistor ratings, wiring, and board input limits before connection.
+- Never apply an over-range or below-ground voltage to a microcontroller pin.
+- A voltage divider measures voltage; it does not measure current through a
+  separate variable load. The current calculation in the simple page is only
+  valid for the specific resistor-string topology documented there.
+- Use appropriately rated instruments and suitable overcurrent protection.
+
+End of quick guide.

@@ -1,0 +1,379 @@
+SOLAR PANEL POWER ANALYZER
+Repository overview, resistor-based fallback, and INA219 upgrade notes
+
+Purpose
+=======
+This document describes what is currently in this repository, how its existing
+Arduino Uno prototypes work, and a simple resistor-divider fallback for voltage
+measurement. It also documents an example ESP32 + INA219 path for measuring a
+variable load. The fallback and the INA219 approach are separate stages; the
+ESP32/INA219 example is not yet integrated with the repository's browser
+dashboard.
+
+Important: this is a low-voltage educational measurement project, not a
+protection or safety-control system. A voltage divider does not protect against
+every wiring fault, and software cannot make an electrically unsafe circuit
+safe. Verify source, board, module, resistor, wiring, fuse, and load ratings
+before connecting anything. Do not work on exposed live wiring.
+
+
+1. What is in the repository now
+================================
+
+Arduino Uno A0 Backup Monitor/
+  README.md
+    Describes an Arduino Uno R3 sketch that reads A0 and a local Web Serial
+    dashboard that graphs A0 voltage. It correctly says that this project does
+    not measure current or calculate source voltage/power.
+  firmware/solar_monitor.ino
+    Uno sketch; reads A0 every 250 ms, converts ADC counts to A0 volts using a
+    nominal 5.0 V reference, and writes a header followed by numeric readings at
+    9600 baud.
+  dashboard/
+    Browser dashboard for one numeric A0-voltage reading per serial line. It
+    shows and graphs the voltage at A0; it does not calculate the original
+    source voltage or current.
+
+Arduino Uno A0 Voltage Power Monitor/
+  README.md
+    Describes a second Uno/A0 prototype. Its browser page estimates source
+    voltage, current, and power from a specific three-resistor assumption.
+  Uno_A0_Voltage_Power_Monitor/Uno_A0_Voltage_Power_Monitor.ino
+    Uno sketch; reads A0 every 250 ms and writes a numeric voltage line at
+    9600 baud.
+  index.html, script.js, style.css
+    Browser page calculates and plots values from the numeric A0 stream.
+
+Microcontroller_Test/
+  Microcontroller_Test.ino
+    Basic Uno serial "Hello World" and elapsed-time example; it is not a solar
+    measurement sketch.
+
+The repository currently contains no ESP32 firmware, INA219 code, or INA219
+wiring. Names such as "Arduino Uno A0 Backup Monitor" are folder names, not proof
+that a tested, independent hardware backup exists. No hardware testing is
+asserted here.
+
+
+2. Existing resistor-based prototype: what it measures
+======================================================
+
+The simplest existing fallback is the Uno A0 voltage monitor. It measures the
+voltage between A0 and Arduino GND. If the measured source can exceed the
+board's analog input limit, a divider must scale it down.
+
+Basic voltage-divider connection (Arduino Uno):
+
+  Source + ---- R_TOP ----+---- Arduino A0
+                          |
+                        R_BOTTOM
+                          |
+  Source - ---------------+---- Arduino GND
+
+  Arduino USB ------------ Computer (upload / serial data)
+
+The source negative and Arduino GND must share a reference for this
+single-ended measurement. Source positive must not connect directly to A0 when
+it can exceed the board's permitted input voltage.
+
+Divider equations:
+
+  V_A0 = V_SOURCE * R_BOTTOM / (R_TOP + R_BOTTOM)
+  V_SOURCE = V_A0 * (R_TOP + R_BOTTOM) / R_BOTTOM
+
+Choose the divider from the source's worst-case open-circuit voltage, including
+conditions such as cold-weather panel voltage, not just its nominal rating.
+Include resistor tolerance and measurement margin so A0 remains within the
+particular board's permitted range. Check resistor voltage and power ratings,
+divider current, ADC loading, and wiring. The Uno examples use a nominal 5 V
+reference; that is not a guarantee of the actual analog reference.
+
+The existing Arduino Uno A0 Voltage Power Monitor page calculates values as if A0 measured
+the voltage across one of three equal 5.1 kOhm resistors, with the three
+resistors in series across the source:
+
+  Source + ---- R1 5.1 kOhm ---- R2 5.1 kOhm ----+---- R3 5.1 kOhm ----+---- Source -
+                                                |                    |
+                                               A0               Arduino GND
+
+For this corrected arrangement, A0 measures across R3, and source negative /
+Arduino GND is the low-side reference. With equal resistors this gives
+V_SOURCE = 3 * V_A0, and the series-string current is V_A0 / 5100 ohms.
+
+The original diagram in this project's README did not match its formulas. The
+README has now been corrected to show A0 at the junction between the second
+and third resistors, with GND at source negative. Verify the physical circuit
+matches this corrected drawing before relying on the browser calculations.
+
+Under the corrected one-resistor measurement arrangement shown above:
+
+  V_SOURCE = 3 * V_A0
+  I_STRING = V_A0 / 5100 ohms
+  P_STRING_ESTIMATE = V_SOURCE * I_STRING
+
+This estimates current and dissipation in the three-resistor string only. It
+does NOT measure current through an independent solar-panel load unless all
+the measured load current actually passes through the measured resistor. A
+voltage divider is normally a parallel sensing branch and does not, by itself,
+reveal variable-load current. Do not use the browser's calculated current or
+power as real panel/load output. The three-series-resistor circuit also needs
+a proper worst-case rating review.
+
+For actual current measurement with a known resistor, the usual resistor
+method is a low-value shunt placed in series with the load, measuring the small
+voltage across that shunt:
+
+  Supply + ---- R_SHUNT ----+---- Load +
+                 |     |    |
+                 +-- measure voltage across R_SHUNT
+  Supply - --------------------- Load -
+
+  I_LOAD = V_SHUNT / R_SHUNT
+
+This requires a suitable differential measurement arrangement and careful
+selection of shunt resistance, power rating, voltage drop, and sense-input
+limits. Do not connect both ends of a high-side shunt to ordinary Arduino A0
+and assume the result is a differential measurement. For the planned variable
+load project, use a properly rated current-sensor module such as the intended
+INA219 rather than treating a divider as a current sensor.
+
+
+3. Pins and connections: current Uno version
+============================================
+
+Arduino Uno R3:
+
+  A0       Analog measurement input from divider midpoint / selected test node
+  GND      Common measurement reference; connect to source negative as shown
+  USB      Firmware upload and 9600-baud serial data to computer
+  5V       Not needed by the voltage-only sketch; do not assume it is a
+           regulated supply for a panel or load
+
+The sketches in this repository are written for an Arduino Uno (10-bit ADC,
+counts 0-1023, nominal AVcc reference 5 V). They are not ESP32 sketches. An
+ESP32 has different ADC characteristics and commonly uses 3.3 V GPIO; never
+copy Uno input-voltage assumptions onto an ESP32.
+
+
+4. Planned variable-load version: ESP32 + INA219
+================================================
+
+The INA219 measures bus voltage and current through its onboard/current-sense
+shunt. It is the intended upgrade for observing changing load current, provided
+the exact breakout board, shunt, source, and load stay within their ratings.
+The sensor is not a substitute for a fuse, charge controller, or battery
+protection.
+
+Example assumed target: a common ESP32 DevKit-style board with I2C on GPIO 21
+(SDA) and GPIO 22 (SCL), plus a breakout that supports 3.3 V logic. ESP32 board
+pinouts vary; verify the exact board. Many INA219 breakouts have different
+shunt values and calibration requirements.
+
+I2C and measurement wiring:
+
+  ESP32 3V3  ---------------- INA219 VCC
+  ESP32 GND  ---------------- INA219 GND
+  ESP32 GPIO 21 (SDA) ------- INA219 SDA
+  ESP32 GPIO 22 (SCL) ------- INA219 SCL
+
+  Supply + ------------------ INA219 VIN+
+  INA219 VIN- --------------- Load +
+  Supply - ------------------ Load -
+       |--------------------- ESP32 GND (common reference)
+
+The INA219 VIN+ / VIN- terminals go in series on the positive supply path:
+source positive to VIN+, VIN- to load positive. Do not connect the load in
+parallel across VIN+ and VIN-. Keep the measured bus voltage, current, and
+power within the exact breakout's limits. The INA219 IC is commonly specified
+for bus voltages up to 26 V, but breakout limits, connectors, shunt ratings,
+and system safety may be lower. Confirm the module documentation. Do not use
+this example for mains voltage.
+
+The INA219's readings depend on the sensor module's shunt and calibration. The
+starter firmware below calls Adafruit's 32 V / 2 A calibration helper. This
+must only be used if appropriate for the actual breakout; it is not a claim
+that every INA219 module supports 2 A or has a 0.1 ohm shunt. Verify the
+specific module documentation and validate readings against suitable
+instruments before relying on them.
+
+
+5. ESP32 + INA219 starter sketch (example, not yet repository-integrated)
+=========================================================================
+
+Arduino IDE setup:
+  1. Install/select the correct ESP32 board support for the exact board.
+  2. In Library Manager, install "Adafruit INA219".
+  3. Confirm the board's SDA/SCL pins and INA219 module voltage compatibility.
+  4. Review the calibration call and electrical ratings before powering the
+     measurement circuit.
+  5. Upload the sketch and open Serial Monitor at 115200 baud.
+
+This prints CSV columns at 4 samples per second. It intentionally reports
+readings only; it does not control or protect the load.
+
+  #include <Wire.h>
+  #include <Adafruit_INA219.h>
+
+  const int I2C_SDA_PIN = 21;
+  const int I2C_SCL_PIN = 22;
+  const unsigned long SAMPLE_INTERVAL_MS = 250;
+
+  Adafruit_INA219 ina219;
+
+  void setup() {
+    Serial.begin(115200);
+    Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
+
+    if (!ina219.begin()) {
+      Serial.println("ERROR: INA219 not detected; check power, I2C pins, and wiring.");
+      while (true) {
+        delay(1000);
+      }
+    }
+
+    // Confirm this calibration is suitable for the exact INA219 breakout.
+    ina219.setCalibration_32V_2A();
+    Serial.println("bus_voltage_V,shunt_voltage_mV,current_mA,power_mW");
+  }
+
+  void loop() {
+    static unsigned long previousSampleTime = 0;
+    const unsigned long now = millis();
+    if (now - previousSampleTime < SAMPLE_INTERVAL_MS) {
+      return;
+    }
+    previousSampleTime = now;
+
+    const float busVoltageV = ina219.getBusVoltage_V();
+    const float shuntVoltageMv = ina219.getShuntVoltage_mV();
+    const float currentMa = ina219.getCurrent_mA();
+    const float loadVoltageV = busVoltageV + shuntVoltageMv / 1000.0f;
+    const float powerMw = loadVoltageV * currentMa;
+
+    Serial.print(busVoltageV, 3);
+    Serial.print(',');
+    Serial.print(shuntVoltageMv, 3);
+    Serial.print(',');
+    Serial.print(currentMa, 3);
+    Serial.print(',');
+    Serial.println(powerMw, 3);
+  }
+
+This is an example starter, not a verified build for a particular board or
+sensor breakout. Check the Adafruit library version and the exact breakout's
+calibration requirements. A failed sensor initialization is reported and the
+sketch stops sampling rather than fabricating readings.
+
+Compatibility note: the current browser dashboards expect one numeric value
+per line at 9600 baud. The ESP32 sketch above emits a CSV header and four
+columns at 115200 baud. The existing dashboards therefore will not display
+these INA219 values. Use Serial Monitor for initial checks or update/build a
+matching dashboard and parser as a separate task.
+
+
+6. Existing firmware behavior / upload notes
+=============================================
+
+Arduino Uno A0 Backup Monitor/firmware/solar_monitor.ino:
+  Board: Arduino Uno R3
+  Input: A0 relative to GND
+  Baud: 9600
+  Rate: 250 ms
+  Serial output: "A0_VOLTAGE" header, then one A0 voltage number per line
+  ADC conversion: count * ADC_REFERENCE_VOLTAGE / ADC_RESOLUTION
+  Defaults in source: reference 5.0 V, resolution 1023
+
+Arduino Uno A0 Voltage Power Monitor/Uno_A0_Voltage_Power_Monitor/Uno_A0_Voltage_Power_Monitor.ino:
+  Board: Arduino Uno R3
+  Input: A0 relative to GND
+  Baud: 9600
+  Rate: 250 ms
+  Serial output: one A0 voltage number per line
+  ADC conversion: count * 5.0 / 1023
+
+To upload either Uno sketch:
+  1. Open the relevant .ino file in Arduino IDE.
+  2. Select the actual Uno board and its USB port.
+  3. Confirm the wiring and that A0 is within the board's safe input range.
+  4. Upload, then select 9600 baud in Serial Monitor/Plotter if used.
+  5. Close Serial Monitor/Plotter before connecting the browser dashboard; the
+     serial port is generally exclusive to one application at a time.
+
+The repository does not yet include a tested ESP32 sketch file. The example in
+section 5 is included here for reference and should be copied to a separate
+Arduino IDE sketch only after verifying the ESP32 and INA219 board details.
+
+
+7. Browser dashboards and data formats
+======================================
+
+Arduino Uno A0 Backup Monitor/dashboard:
+  Reads one numeric A0-voltage value per line at 9600 baud. Displays the A0
+  voltage and graphs up to the latest 90 readings. It does not derive original
+  source voltage, current, or power.
+
+Arduino Uno A0 Voltage Power Monitor:
+  Reads one numeric A0-voltage value per line at 9600 baud. In the browser it
+  assumes the three equal 5.1 kOhm resistor circuit described above, then
+  calculates source voltage, resistor-string current, and power. It graphs up
+  to 120 power readings. Those calculations are only valid for that circuit.
+
+Both use Web Serial in a supported Chrome/Edge browser from localhost or HTTPS.
+Only one program should open the board's serial port at a time. Neither page
+currently accepts the ESP32 CSV stream.
+
+
+8. Suggested staged workflow
+============================
+
+Stage A - preserve the basic fallback:
+  Keep the Uno A0 voltage-only sketch and its matching dashboard as the
+  simplest known software path. Verify A0 voltage with a multimeter and
+  document the actual divider values and source maximum. Label this as a
+  voltage monitor, not a load-current monitor.
+
+Stage B - verify a resistor-based current experiment, if needed:
+  Use a designed series shunt with appropriate differential sensing and power
+  ratings. Calculate I = V/R only for the current that actually flows through
+  that shunt. Do not infer variable-load current from a voltage divider
+  connected across the supply.
+
+Stage C - build the INA219 measurement path:
+  Identify the exact ESP32 and INA219 boards, verify I2C/power compatibility,
+  place the sensor in series with the load as shown, check calibration, and
+  compare readings to suitable independent instruments at multiple load
+  settings.
+
+Stage D - integrate the dashboard:
+  Agree on a stable serial protocol (including units, baud rate, CSV/JSON
+  format, and error handling), then update a dashboard specifically to parse
+  and display the INA219 bus voltage/current/power stream.
+
+Keep the basic Uno voltage-only setup physically and electrically distinct
+from the higher-current/load test setup unless a qualified design review
+confirms a safe shared arrangement. Save actual board/module part numbers,
+resistor values/tolerances, shunt value, maximum source voltage/current, load
+rating, measured calibration values, and wiring changes with the project.
+
+
+9. Safety and measurement checklist
+====================================
+
+[ ] Confirm the exact board, sensor breakout, resistor/shunt, source, and load.
+[ ] Check solar-panel open-circuit voltage and short-circuit current against
+    worst-case conditions and all component ratings.
+[ ] Verify the divider keeps A0 below its permitted maximum with margin.
+[ ] Never apply negative voltage or an over-range source to a microcontroller
+    GPIO/ADC pin.
+[ ] Do not connect a solar panel directly to an ESP32 ADC pin.
+[ ] Verify common ground for the single-ended A0 measurement.
+[ ] Verify INA219 VIN+ / VIN- are in series with the load and polarity is
+    correct.
+[ ] Verify INA219 current/shunt/calibration limits for the exact module.
+[ ] Use suitable wiring and overcurrent protection for the source and load.
+[ ] Check the actual voltage/current with appropriately rated instruments
+    before relying on firmware or dashboard calculations.
+[ ] Treat software measurements as monitoring only, not overvoltage,
+    overcurrent, battery, or fire protection.
+
+End of document.

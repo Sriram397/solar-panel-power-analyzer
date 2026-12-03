@@ -1,4 +1,4 @@
-# Backup Project Solar Panel
+# Arduino Uno A0 Backup Monitor
 
 A minimal Arduino Uno R3 monitor that reads **only A0** and plots the measured A0 voltage in a local browser dashboard. The Arduino sends one numeric voltage per line over USB serial; the dashboard uses Web Serial directly. No current/power calculation, A1 reading, simulated data, backend, or Arduino IDE Serial Monitor connection is used.
 
