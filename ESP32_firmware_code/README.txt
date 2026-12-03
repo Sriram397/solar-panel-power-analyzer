@@ -1,5 +1,8 @@
 ESP32 + INA219 WEB READOUT
 
+For fresh-laptop dependencies, installation steps, and optional terminal
+commands, see SETUP.txt.
+
 The ESP32 hosts this page itself. No Python bridge, separate local server, or
 serial-port selection is required. The Serial Monitor output format remains:
 

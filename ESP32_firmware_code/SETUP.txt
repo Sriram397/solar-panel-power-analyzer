@@ -1,0 +1,162 @@
+ESP32 INA219 PROJECT - NEW LAPTOP SETUP
+
+This guide covers a fresh laptop with Arduino IDE installed. It matches the
+firmware in ESP32_for_micro\ESP32_for_micro.ino and the web page embedded in
+ESP32_for_micro\web_page.h.
+
+
+1. REQUIRED SOFTWARE AND LIBRARIES
+=================================
+
+Required:
+
+- Arduino IDE 2.x.
+- ESP32 board support from "esp32 by Espressif Systems".
+- Arduino library "Adafruit INA219".
+- Library dependency "Adafruit BusIO". Arduino Library Manager normally
+  offers or installs this dependency when Adafruit INA219 is installed.
+- A USB data cable and the USB-to-serial driver required by the specific
+  ESP32 DevKit, if the board does not appear as a port.
+- A web browser (Chrome, Edge, Firefox, or another modern browser).
+
+The following headers are supplied by the ESP32 Arduino platform or its
+standard toolchain; do not install separate libraries for them:
+
+  Wire.h
+  WiFi.h
+  WebServer.h
+  math.h
+  pgmspace.h
+
+No Python, pyserial, Node.js, CSS framework, or separate web server is
+required. The ESP32 hosts the dashboard itself.
+
+
+2. INSTALL ESP32 BOARD SUPPORT IN ARDUINO IDE
+=============================================
+
+1. Open Arduino IDE.
+2. Open File > Preferences.
+3. Add this URL to "Additional Boards Manager URLs":
+
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+   If other board URLs are already present, preserve them and separate URLs
+   with commas.
+4. Open Tools > Board > Boards Manager.
+5. Search for "esp32" and install "esp32 by Espressif Systems".
+6. Open Tools > Board and select the board matching the actual DevKit. For a
+   common ESP32 DevKit, "ESP32 Dev Module" is usually the appropriate choice.
+
+
+3. INSTALL INA219 LIBRARY
+=========================
+
+1. Open Sketch > Include Library > Manage Libraries.
+2. Search for "Adafruit INA219".
+3. Install "Adafruit INA219 by Adafruit".
+4. If prompted to install dependencies, choose "Install all".
+5. If the IDE reports Adafruit BusIO missing, search for and install
+   "Adafruit BusIO by Adafruit" in Library Manager.
+
+
+4. OPEN AND UPLOAD THE SKETCH
+=============================
+
+1. Copy the complete ESP32_firmware_code folder to the laptop.
+2. In Arduino IDE, open:
+
+   ESP32_firmware_code\ESP32_for_micro\ESP32_for_micro.ino
+
+3. Keep web_page.h in the same folder as the .ino file. The sketch includes it
+   to serve the dashboard page from ESP32 flash.
+4. Connect the ESP32 DevKit by USB.
+5. Select the board under Tools > Board and the correct port under Tools >
+   Port. If the port is missing, try a known data-capable USB cable and check
+   the driver for the DevKit's USB-to-serial chip.
+6. Click Upload.
+7. Open Tools > Serial Monitor and set the baud rate to 115200. Measurement
+   output continues over USB while the dashboard is open.
+
+The serial measurement line remains:
+
+  Voltage: <value> V | Current: <value> mA | Power: <value> mW
+
+
+5. OPEN THE DASHBOARD
+=====================
+
+1. Connect the laptop or phone to this Wi-Fi network:
+
+   SSID: ESP32-INA219
+   Password: ina219test
+
+2. In the same device's browser, open:
+
+   http://192.168.4.1
+
+The ESP32 creates this access point and uses the fixed address 192.168.4.1.
+Internet access is not needed while connected to this network. The dashboard
+shows voltage, current, and power and polls the ESP32 every 500 ms.
+
+If you change index.html, also regenerate/update web_page.h; the running
+firmware serves the embedded page, not the standalone index.html file. Upload
+the sketch again after changing the firmware or embedded page.
+
+
+6. OPTIONAL TERMINAL WORKFLOW (ARDUINO CLI)
+===========================================
+
+Arduino CLI is optional. If using only Arduino IDE, skip this section; no
+terminal commands are needed for normal upload or dashboard use.
+
+Install Arduino CLI separately if it is not already available, then open
+PowerShell. Run the board URL command once per Arduino CLI configuration:
+
+  arduino-cli config add board_manager.additional_urls "https://espressif.github.io/arduino-esp32/package_esp32_index.json"
+  arduino-cli core update-index
+  arduino-cli core install esp32:esp32
+  arduino-cli lib update-index
+  arduino-cli lib install "Adafruit INA219"
+
+The library install should resolve Adafruit BusIO. If it does not, run:
+
+  arduino-cli lib install "Adafruit BusIO"
+
+Change directory to the sketch folder. Replace the example path with where
+this repository is stored on the new laptop:
+
+  cd "C:\path\to\solar-panel-power-analyzer\ESP32_firmware_code\ESP32_for_micro"
+
+Find the board's port:
+
+  arduino-cli board list
+
+Compile and upload for a common ESP32 DevKit / ESP32 Dev Module. Replace COM5
+with the port reported on the new laptop:
+
+  arduino-cli compile --fqbn esp32:esp32:esp32 .
+  arduino-cli upload -p COM5 --fqbn esp32:esp32:esp32 .
+  arduino-cli monitor -p COM5 --config baudrate=115200
+
+Stop the terminal Serial Monitor with Ctrl+C before using another program that
+needs the same USB serial port. The browser dashboard uses Wi-Fi, not the USB
+serial port.
+
+
+7. TROUBLESHOOTING
+==================
+
+- "INA219 not detected": check sensor VCC/GND and I2C wiring. This sketch uses
+  SDA GPIO 23 and SCL GPIO 22.
+- No COM/port appears: check the USB cable, select the correct port, and
+  install the USB-to-serial driver for the actual DevKit if required.
+- Browser cannot connect: join the ESP32-INA219 Wi-Fi network first, then use
+  http://192.168.4.1 (HTTP, not HTTPS).
+- Wi-Fi is connected but no data appears: check that INA219 initialization
+  succeeded and that the browser is using the ESP32 access point.
+- A dashboard value is above its dial range: the gauge is capped for display,
+  but the numeric reading remains visible. Dial limits are visual scales, not
+  hardware protection limits.
+
+End of setup guide.
