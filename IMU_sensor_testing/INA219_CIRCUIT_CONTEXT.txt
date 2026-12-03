@@ -54,7 +54,7 @@ Check that the INA219 breakout supports 3.3 V supply/logic and verify its
 shunt and calibration configuration. Do not connect a solar panel or another
 higher-voltage source to this test circuit.
 
-Sketch: IMU sensor testing.ino
+Sketch: IMU_sensor_testing.ino
 Serial Monitor baud rate: 115200
 Serial output: bus voltage (V), current (mA), and calculated power (mW) on each
 measurement line.
